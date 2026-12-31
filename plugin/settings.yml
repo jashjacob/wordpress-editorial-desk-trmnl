@@ -1,0 +1,24 @@
+name: WordPress Editorial Desk
+description: Recent WordPress articles and publishing activity from a public blog URL.
+strategy: polling
+refresh_interval: 60
+polling_url: |-
+  {{ site | strip | append: '/wp-json' | replace: '//wp-json', '/wp-json' }}/wp/v2/posts?per_page=8&status=publish&_fields=id,date,date_gmt,link,title
+  {{ site | strip | append: '/wp-json' | replace: '//wp-json', '/wp-json' }}/wp/v2/posts?per_page=100&status=publish&_fields=id,date,date_gmt
+polling_headers: ''
+polling_verb: GET
+no_screen_padding: 'no'
+dark_mode: 'no'
+serverless_language: python
+custom_fields:
+  - keyname: site
+    name: Public WordPress URL
+    field_type: string
+    description: HTTPS address of the WordPress site, including any installation subdirectory.
+    placeholder: https://example.com
+  - keyname: author_bio
+    name: About this plugin
+    field_type: author_bio
+    category: news,productivity
+    description: A public WordPress dashboard for recent posts and publishing activity.
+    github_url: https://github.com/jashjacob/wordpress-editorial-desk

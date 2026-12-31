@@ -1,0 +1,25 @@
+<div class="layout">
+  <div class="flex flex--col w--full h--full gap--small">
+    <div class="grid grid--cols-2 w--full">
+      <div><div class="label">Published today · UTC</div><div class="value value--base lg:value--large">{{ today_count }}</div></div>
+      <div><div class="label">Last 7 days · UTC</div><div class="value value--base lg:value--large">{{ week_count }}</div></div>
+    </div>
+    <div class="label">Publishing activity</div>
+    <div class="w--full">
+      <svg viewBox="0 0 700 100" preserveAspectRatio="none" width="100%" height="64" xmlns="http://www.w3.org/2000/svg">
+        {% for day in days %}<rect x="{{ day.x }}" y="{{ 100 | minus: day.height }}" width="70" height="{{ day.height }}" fill="currentColor" />{% endfor %}
+      </svg>
+      <div class="grid grid--cols-7 w--full">{% for day in days %}<div class="label">{{ day.date | date: '%a' }}</div>{% endfor %}</div>
+    </div>
+    <div class="label">Latest articles</div>
+    {% for post in posts limit:5 %}
+      <div class="flex flex--row flex--between w--full gap--small">
+        <div class="title title--small lg:title--base" data-clamp="2">{{ post.title | escape }}</div>
+        <div class="label">{{ post.date | date: '%d %b' }}</div>
+      </div>
+    {% endfor %}
+    {% if posts == empty %}<div class="label">No public articles found</div>{% endif %}
+    {% if sample_limited %}<div class="label">Activity counts may be incomplete</div>{% endif %}
+  </div>
+</div>
+<div class="title_bar"><span class="title">Editorial Desk</span><span class="instance">{{ site_name | escape }}</span></div>
