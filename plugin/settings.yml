@@ -21,4 +21,4 @@ custom_fields:
     field_type: author_bio
     category: news,productivity
     description: A public WordPress dashboard for recent posts and publishing activity.
-    github_url: https://github.com/jashjacob/wordpress-editorial-desk
+    github_url: https://github.com/jashjacob/wordpress-editorial-desk-trmnl
