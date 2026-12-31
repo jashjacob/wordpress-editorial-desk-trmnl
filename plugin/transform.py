@@ -58,7 +58,10 @@ def run(input):
     peak = max([d["count"] for d in days] + [1])
     for i, day in enumerate(days):
         day["x"] = i * 100 + 15
-        day["height"] = round(100 * day["count"] / peak, 2)
-    return {"site_name": site.hostname, "posts": posts, "days": days,
+        day["height"] = round(80 * day["count"] / peak, 2)
+        day["y"] = round(80 - day["height"], 2)
+    busiest = max(days, key=lambda day: day["count"])
+    return {"site_name": site.hostname, "busiest_count": busiest["count"],
+            "busiest_date": busiest["date"], "posts": posts, "days": days,
             "today_count": days[-1]["count"], "week_count": sum(d["count"] for d in days),
             "sample_limited": len(activity) >= 100}

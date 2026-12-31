@@ -1,11 +1,26 @@
-<div class="layout"><div class="flex flex--col w--full h--full gap--small">
-  <div class="label">Latest articles</div>
-  {% for post in posts limit:3 %}
-    <div class="flex flex--row flex--between w--full gap--small">
-      <div class="title title--base lg:title--large" data-clamp="2">{{ post.title | escape }}</div>
-      <div class="label">{{ post.date | date: '%d %b' }}</div>
+<div class="layout">
+  <div class="grid grid--cols-2 w--full h--full gap--large">
+    <div class="flex flex--col flex--left w--full gap--small">
+      <div class="label">Publishing · UTC</div>
+      <div class="grid grid--cols-2 w--full">
+        <div><div class="label">Today</div><div class="value value--base lg:value--large">{{ today_count }}</div></div>
+        <div><div class="label">7 days</div><div class="value value--base lg:value--large">{{ week_count }}</div></div>
+      </div>
+      <svg viewBox="0 0 700 80" preserveAspectRatio="none" width="100%" height="36" xmlns="http://www.w3.org/2000/svg">
+        {% for day in days %}<rect x="{{ day.x }}" y="{{ day.y }}" width="70" height="{{ day.height }}" fill="currentColor" />{% endfor %}
+      </svg>
+      <div class="label">Peak {{ busiest_count }} · {{ busiest_date | date: '%d %b' }}</div>
     </div>
-  {% endfor %}
-  {% if posts == empty %}<div class="label">No public articles found</div>{% endif %}
-</div></div>
+    <div class="flex flex--col flex--left w--full gap--small">
+      <div class="label">Latest articles</div>
+      {% for post in posts limit:3 %}
+        <div class="flex flex--col flex--left w--full">
+          <div class="title title--small lg:title--base" data-clamp="2">{{ post.title | escape }}</div>
+          <div class="label">{{ post.date | date: '%d %b' }}</div>
+        </div>
+      {% endfor %}
+      {% if posts == empty %}<div class="label">No public articles found</div>{% endif %}
+    </div>
+  </div>
+</div>
 <div class="title_bar"><span class="title">Editorial Desk</span><span class="instance">{{ site_name | escape }}</span></div>

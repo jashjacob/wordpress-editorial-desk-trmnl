@@ -1,7 +1,16 @@
-<div class="layout"><div class="flex flex--col flex--evenly w--full h--full gap--small">
-  <div><div class="label">Today · UTC</div><div class="value value--base lg:value--xlarge">{{ today_count }}</div></div>
-  <div><div class="label">Latest article</div>
-  {% if posts.first %}<div class="title title--base lg:title--large" data-clamp="3">{{ posts.first.title | escape }}</div>
-  {% else %}<div class="label">No public articles found</div>{% endif %}</div>
-</div></div>
+<div class="layout">
+  <div class="flex flex--col flex--left flex--evenly w--full h--full gap--small">
+    <div class="grid grid--cols-2 w--full">
+      <div><div class="label">Today</div><div class="value value--base lg:value--large">{{ today_count }}</div></div>
+      <div><div class="label">7 days</div><div class="value value--base lg:value--large">{{ week_count }}</div></div>
+    </div>
+    <div class="flex flex--col flex--left w--full">
+      <div class="label">Latest article</div>
+      {% if posts.first %}
+        <div class="title title--base lg:title--base" data-clamp="3">{{ posts.first.title | escape }}</div>
+        <div class="label">{{ posts.first.date | date: '%d %b' }}</div>
+      {% else %}<div class="label">No public articles found</div>{% endif %}
+    </div>
+  </div>
+</div>
 <div class="title_bar"><span class="title">Editorial Desk</span><span class="instance">{{ site_name | escape }}</span></div>
