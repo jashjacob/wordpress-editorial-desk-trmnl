@@ -26,10 +26,13 @@ def rows(value):
     return value if isinstance(value, list) else []
 
 
-def utc_date(value):
+def local_date(value, offset):
     try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00")).date()
-    except (ValueError, TypeError):
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=timezone.utc)
+        return (stamp.astimezone(timezone.utc) + timedelta(seconds=offset)).date()
+    except (ValueError, TypeError, OverflowError):
         return None
 
 
@@ -49,11 +52,17 @@ def run(input):
             continue
         posts.append({"title": clean_title(title.get("rendered") if isinstance(title, dict) else title),
                       "link": link, "date": post.get("date") or ""})
-    today = datetime.now(timezone.utc).date()
+    try:
+        offset = int(((data.get("trmnl") or {}).get("user") or {}).get("utc_offset") or 0)
+    except (ValueError, TypeError):
+        offset = 0
+    if not -86400 < offset < 86400:
+        offset = 0
+    today = (datetime.now(timezone.utc) + timedelta(seconds=offset)).date()
     days = []
     for offset in range(6, -1, -1):
         day = today - timedelta(days=offset)
-        count = sum(1 for post in activity if utc_date(post.get("date_gmt")) == day)
+        count = sum(1 for post in activity if local_date(post.get("date_gmt"), offset) == day)
         days.append({"date": day.isoformat(), "count": count})
     peak = max([d["count"] for d in days] + [1])
     for i, day in enumerate(days):

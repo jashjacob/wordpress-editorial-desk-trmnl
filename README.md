@@ -8,7 +8,7 @@ Download `wordpress-editorial-desk.zip` from a GitHub prerelease. In TRMNL open 
 
 ## Data and limits
 
-The recipe reads published posts from `/wp-json/wp/v2/posts`. It displays up to eight recent titles and their dates, and counts posts across the last seven UTC calendar dates. The activity request is limited to the most recent 100 published posts. If it returns 100, counts may be incomplete and the Full view shows a warning. WordPress local publication dates appear beside headlines. Counts use `date_gmt`.
+The recipe reads published posts from `/wp-json/wp/v2/posts`. It displays up to eight recent titles and their dates, and counts posts across the last seven calendar dates in the TRMNL user’s UTC offset (UTC fallback). The activity request is limited to the most recent 100 published posts, so counts can be incomplete on very busy sites. WordPress local publication dates appear beside headlines. Counts use `date_gmt` shifted by the user’s UTC offset when supplied. The offset is fixed at refresh time.
 
 No credentials, draft posts, scheduled posts, page views or private analytics are requested. Sites that block public REST requests, use a different API path, or require authentication are currently unsupported. The site URL and public responses are processed by TRMNL.
 

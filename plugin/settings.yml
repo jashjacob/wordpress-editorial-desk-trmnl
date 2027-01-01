@@ -1,5 +1,5 @@
 name: WordPress Editorial Desk
-description: Recent WordPress articles and publishing activity from a public blog URL.
+description: WordPress editorial dashboard.
 strategy: polling
 refresh_interval: 60
 polling_url: |-
