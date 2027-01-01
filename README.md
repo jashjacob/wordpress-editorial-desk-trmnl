@@ -2,6 +2,26 @@
 
 A read-only TRMNL recipe for any publicly accessible WordPress site with the standard REST API enabled. Enter the site's HTTPS base URL, such as `https://techzei.com`. For a subdirectory installation include that directory. Do not include a query string or the `wp-json` path.
 
+## Layout previews
+
+Rendered by TRMNL using Techzei sample data. Headlines and counts change with the configured site.
+
+### Full
+
+![Full layout](docs/images/full.png)
+
+### Half Horizontal
+
+<img src="docs/images/half-horizontal.png" alt="Half Horizontal layout" width="560">
+
+### Half Vertical
+
+<img src="docs/images/half-vertical.png" alt="Half Vertical layout" width="280">
+
+### Quadrant
+
+<img src="docs/images/quadrant.png" alt="Quadrant layout" width="280">
+
 ## Preview release
 
 Download `wordpress-editorial-desk.zip` from a GitHub prerelease. In TRMNL open Private Plugins, import the ZIP, enter the public WordPress URL, and save. Verify Polling is selected, the two URLs contain the site field, Serverless is Python, and refresh is hourly. Force Refresh and inspect Full, Half Horizontal, Half Vertical and Quadrant on OG and X in both orientations.
